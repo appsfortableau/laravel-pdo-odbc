@@ -21,11 +21,14 @@ trait GrammarHelper
     /**
      * Convert an array of column names into a delimited string.
      *
+     * Uses wrap(), like Laravel's own grammar, so a "table.column" in a select
+     * list or GROUP BY is qualified the same way as in WHERE and ORDER BY.
+     *
      * @return string
      */
     public function columnize(array $columns)
     {
-        return implode(', ', array_map([$this, 'wrapColumn'], $columns));
+        return implode(', ', array_map([$this, 'wrap'], $columns));
     }
 
     /**
